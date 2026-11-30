@@ -1,4 +1,4 @@
-# Modèle de CV en LaTeX (Format Français – A4, 1 page, ATS Friendly)
+# Modèle de CV français en LaTeX
 
 ## Description
 
@@ -85,9 +85,9 @@ Ouvrez `cv.tex` et adaptez les éléments suivants :
 
 | Élément               | Où le trouver dans `cv.tex` ?       | Comment le modifier ?                                                                                                 |
 | :-------------------- | :---------------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
-| **Couleurs du thème** | En haut du fichier (`\definecolor`) | Modifiez les codes hexadécimaux de `principal` (titres, bordures) et `secondaire` (accents).                          |
+| **Couleurs du thème** | En haut du fichier (`\definecolor`) | Modifiez les valeurs RGB de `principal` (titres, bordures) et `secondaire` (couleur de fond des encadrés).            |
 | **Photo de profil**   | Dossier `assets/photo.jpg`          | Remplacez le fichier `assets/photo.jpg` par votre photo (format portrait recommandé : ratio `3:4`, ex. `450×600 px`). |
 | **QR Code**           | Bloc `\qrcode` dans l'en-tête       | Remplacez l'URL par le lien vers votre profil LinkedIn, votre GitHub ou votre portfolio.                              |
 | **Vos informations**  | Tout au long du fichier (`< ... >`) | Remplacez chaque balise `< ... >` par votre titre, vos formations, expériences, compétences et contacts.              |
 
-> **Information :** Ce modèle est calibré pour tenir sur **une seule page**. Si votre CV déborde sur une deuxième page, réduisez légèrement la longueur de vos descriptions ou ajustez les espacements verticaux.
+> **Information :** Ce modèle est calibré pour tenir sur **une seule page**. Vous pouvez librement ajouter ou supprimer des sections selon votre profil. En cas de débordement sur une deuxième page, réduisez légèrement la longueur de vos descriptions ou ajustez les espacements verticaux pour conserver un format compact. Toutefois, un CV sur plusieurs pages reste tout à fait possible selon vos besoins.
