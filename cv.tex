@@ -1,9 +1,201 @@
-% Boilerplate issu du blog de Sam Robbins :
-% https://samrobbins.uk/blog/my-latex-boilerplate/
+% ==============================================================================
+% TEMPLATE DE CV EN LATEX (1 PAGE A4 - ATS Friendly)
+% Guide d'utilisation et personnalisation : voir README.md
+% ==============================================================================
 
-\documentclass{article}
+\documentclass[10pt, french, a4paper]{article}
 
+% Métadonnées du fichier PDF généré (à personnaliser)
+\author{<Prénom Nom>}
+\title{CV - <Intitulé du poste visé>}
+\date{}
+
+% --- PACKAGES (EXTENSIONS LATEX) ---
+\usepackage[utf8]{inputenc}        % Gère les accents et caractères spéciaux (é, à, ç...)
+\usepackage[T1]{fontenc}           % Encodage moderne des polices pour le français
+\usepackage{helvet}                % Charge la police sans-empattement Helvetica (proche d'Arial)
+\renewcommand{\familydefault}{\sfdefault} % Applique Helvetica à tout le document
+\usepackage{babel}                 % Règles typographiques françaises (espaces avant :, ;, !, ?)
+\usepackage[top=1cm, bottom=1cm, left=1.4cm, right=1.4cm]{geometry} % Marges de la page A4
+\usepackage{setspace}              % Permet de régler finement l'interligne
+\usepackage{xcolor}                % Permet de définir et d'utiliser des couleurs personnalisées
+\usepackage{tcolorbox}             % Permet de créer les encadrés colorés
+\usepackage{graphicx}              % Permet d'insérer une photo de profil
+\usepackage{qrcode}                % Génère automatiquement un QR code à partir d'un lien URL
+\usepackage{titlesec}              % Personnalise l'apparence des titres de sections
+\usepackage{paralist}              % Permet de créer des listes horizontales sur une même ligne
+\usepackage{enumitem}              % Permet de personnaliser les listes à puces verticales
+\usepackage{hyperref}              % Rend les liens web et emails cliquables dans le PDF
+
+% --- RÈGLES GÉNÉRALES DE MISE EN PAGE ---
+\setcounter{secnumdepth}{0}        % Supprime la numérotation automatique devant les sections
+\setlength{\parindent}{0pt}        % Supprime le retrait (alinéa) en début de paragraphe
+\setlength{\parskip}{0pt}          % Supprime l'espace automatique entre deux paragraphes
+\setstretch{1.2}                   % Interligne (1.2 = aéré). Si votre CV dépasse sur 2 pages,
+                                   % baissez cette valeur à 1.15 ou 1.1.
+
+% --- COULEURS ---
+% Vous pouvez modifier les valeurs RGB (Rouge, Vert, Bleu entre 0 et 255) pour changer le thème.
+% Exemple Bleu marine : {20, 60, 115} | Exemple Bordeaux : {130, 30, 50} | Exemple Vert sapin : {25, 95, 70}
+\definecolor{principal}{RGB}{119,58,231}
+\definecolor{secondaire}{RGB}{197,170,225}
+
+% --- STYLE DES TITRES DE SECTIONS ---
+% Titres principaux en majuscules grasses (11pt), colorés, avec une ligne horizontale épaisse dessous
+\titleformat{\section}{\fontsize{11}{13}\selectfont\bfseries\color{principal}}{}{0em}{\MakeUppercase}[{\titlerule[1.2pt]}]
+\titlespacing*{\section}{0pt}{8pt}{6pt} % Espaces : {gauche}{avant le titre}{après le titre}
+
+% Sous-titres de catégories (utilisés dans la section Compétences)
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+
+% --- STYLE DES ENCADRÉS ---
+\newtcolorbox{encadre}{
+    colback=secondaire,             % Couleur de fond de la boîte
+    boxrule=0pt,                    % Épaisseur du contour (0pt = pas de bordure autour)
+    top=3pt, bottom=3pt,            % Marges intérieures haut et bas
+    left=6pt, right=6pt,            % Marges intérieures gauche et droite
+    before skip=4pt, after skip=4pt % Espaces extérieurs avant et après l'encadré
+}
+
+% --- STYLE DES LIENS CLIQUABLES ---
+\hypersetup{
+    colorlinks=true,               % Colore le texte du lien au lieu de l'entourer d'un cadre rouge
+    urlcolor=black,                % Couleur des liens web (noir pour rester sobre)
+}
+
+% ==============================================================================
+% DÉBUT DU CONTENU VISIBLE DU CV
+% ==============================================================================
 \begin{document}
-First document. This is a simple example, with no
-extra parameters or packages included.
+
+\thispagestyle{empty} % Retire le numéro de page en bas de feuille
+
+% --- 1. EN-TÊTE (3 COLONNES : PHOTO + TITRE/NOM + QR CODE) ---
+% La somme des largeurs des 3 blocs (minipage) doit toujours faire
+% 1.00\linewidth (ici : 0.20 + 0.60 + 0.20 = 1.00).
+% Ne supprimez pas le signe % juste après \end{minipage} : il empêche LaTeX
+% d'ajouter un espace parasite qui renverrait le bloc suivant à la ligne.
+
+\begin{minipage}[c]{0.20\linewidth}
+    % PHOTO DE PROFIL (format portrait recommandé : ratio 3:4, ex. 450x600 px) :
+    % Remplacez le fichier assets/photo.jpg par votre propre photo.
+    % Je sais que c'est compliqué d'enlever le chat 🐱😅
+    \includegraphics[width=2.1cm]{assets/photo.jpg}
+\end{minipage}%
+\begin{minipage}[c]{0.60\linewidth}
+    \begin{center}
+        {\LARGE \textbf{\textcolor{principal}{\MakeUppercase{<Intitulé du poste ou domaine visé>}}}}
+        \par\smallskip
+        {\Large \textbf{<Prénom Nom>}}
+    \end{center}
+\end{minipage}%
+\begin{minipage}[c]{0.20\linewidth}
+    \begin{center}
+        % QR CODE : Remplacez l'URL entre accolades par le lien de votre profil LinkedIn,
+        % portfolio ou page professionnelle. (Si vous n'en voulez pas, supprimez ce bloc
+        % et passez la largeur du bloc central ci-dessus de 0.60 à 0.80).
+        \qrcode[height=2.1cm]{https://www.linkedin.com/in/votre-profil/}
+        \par\vspace{5pt}
+        \scriptsize \textcolor{principal}{\normalsize \textbf{<Libellé du lien, ex : Profil LinkedIn>}}
+    \end{center}
+\end{minipage}
+
+\bigskip % Ajoute un espace vertical avant l'encadré d'accroche
+% Ajustement possible avec \medskip ou \smallskip
+
+% --- 2. PHRASE D'ACCROCHE ---
+\begin{encadre}
+    \par <Rédigez ici 2 à 3 lignes maximum résumant votre profil, vos qualités humaines (soft skills) et votre objectif professionnel. Exemple : « Étudiant(e) en votre cursus, rigoureux(se) et impliqué(e), je souhaite mettre mes compétences en domaine au service de vos projets. »>
+\end{encadre}
+
+% --- 3. FORMATION ---
+\section{Formation}
+% Liste à puces alignée à gauche (leftmargin=*). Ajoutez autant de lignes \item que nécessaire.
+\begin{itemize}[nosep, label=\textbullet, leftmargin=*]
+    \item <Année ou « En cours »> : <Intitulé du diplôme le plus récent> - <Établissement>, <Ville>
+    \item <Année d'obtention> : <Intitulé du diplôme précédent> - <Établissement>, <Ville>
+\end{itemize}
+
+% --- 4. EXPÉRIENCES PROFESSIONNELLES ---
+\section{Expériences professionnelles}
+% label={} masque la puce principale pour mettre en avant le titre du poste.
+\begin{itemize}[label={}, leftmargin=*]
+
+    % --- Expérience 1 ---
+    \item \textbf{<Mois Année à Mois Année : Intitulé du poste / Stage>} - <Nom de l'entreprise ou institution>, <Ville>
+          \par <Décrivez en 1 ou 2 phrases le contexte général de votre mission ou du service intégré.>
+          \begin{encadre}
+              \begin{itemize}[nosep, label=\textbullet, leftmargin=13pt]
+                  \item <Mission ou réalisation concrète n°1 (commencez par un verbe d'action : Rédaction, Analyse, Gestion, Conception...)>
+                  \item <Mission ou réalisation concrète n°2>
+                  \item <Mission ou réalisation concrète n°3>
+                  \item <Mission ou réalisation concrète n°4>
+              \end{itemize}
+          \end{encadre}
+
+          % --- Expérience 2 (dupliquez ce bloc complet si vous voulez ajouter d'autres expériences) ---
+    \item \textbf{<Mois Année à Mois Année : Intitulé du poste / Stage>} - <Nom de l'entreprise ou institution>, <Ville>
+          \par <Décrivez en 1 ou 2 phrases le contexte général de votre mission ou du service intégré.>
+          \begin{encadre}
+              \begin{itemize}[nosep, label=\textbullet, leftmargin=13pt]
+                  \item <Mission ou réalisation concrète n°1>
+                  \item <Mission ou réalisation concrète n°2>
+                  \item <Mission ou réalisation concrète n°3>
+              \end{itemize}
+          \end{encadre}
+
+\end{itemize}
+
+% --- 5. COMPÉTENCES ---
+\section{Compétences}
+% L'environnement "inparaitem" affiche les éléments sur une même ligne séparés par des virgules.
+% Adaptez les titres de \subsection à votre secteur.
+
+\subsection{<Catégorie de compétences n°1, ex : Domaines d'expertise / Compétences métier>}
+\begin{inparaitem}[]
+    \item <Compétence 1>, \item <Compétence 2>, \item <Compétence 3>, \item <Compétence 4>, \item <Compétence 5>
+\end{inparaitem}
+
+\subsection{<Catégorie de compétences n°2, ex : Méthodologie \& Savoir-faire>}
+\begin{inparaitem}[]
+    \item <Compétence 1>, \item <Compétence 2>, \item <Compétence 3>, \item <Compétence 4>
+\end{inparaitem}
+
+\subsection{<Catégorie de compétences n°3, ex : Outils informatiques \& Logiciels>}
+\begin{inparaitem}[]
+    \item <Outil 1>, \item <Outil 2>, \item <Outil 3>, \item <Outil 4>
+\end{inparaitem}
+
+\subsection{Langues}
+\begin{inparaitem}[]
+    \item Français (natif),
+    \item <Langue 2> (<niveau, ex : courant / C1>),
+    \item <Langue 3> (<niveau, ex : intermédiaire / B1>)
+\end{inparaitem}
+
+% --- 6. PASSIONS & CENTRES D'INTÉRÊT ---
+\section{Passions \& centres d'intérêt}
+\begin{inparaitem}[]
+    \item <Centre d'intérêt 1>, \item <Centre d'intérêt 2>, \item <Sport ou activité artistique>, \item <Engagement associatif ou loisir>
+\end{inparaitem}
+
+% --- 7. CONTACTS & INFORMATIONS ---
+\section{Contacts \& informations}
+% Ligne d'accroche logistique (disponibilité, rythme d'alternance etc). Supprimez si inutile.
+\textbf{<Précisez ici votre disponibilité : ex. En recherche d'un stage de 6 mois à partir de janvier 2027>}
+
+\begin{inparaitem}[]
+    % Pour un email cliquable, mettez l'adresse après "mailto:" ET entre les deuxièmes accolades
+    \item \textbf{Email :} \href{mailto:prenom.nom@email.com}{<prenom.nom@email.com>} \textbar{}
+    \item \textbf{Tél. :} <06 00 00 00 00> \textbar{}
+    \item \textbf{<Info complémentaire, ex : Date de naissance, age, permis, ville etc> :} <Valeur>
+\end{inparaitem}
+
+% Liens professionnels optionnels et/ou certifications (supprimez les lignes inutiles si vous n'avez pas de site/portfolio)
+\begin{inparaitem}[]
+    \item \textbf{<Réseau ou site, ex : LinkedIn> :} \url{https://www.linkedin.com/in/votre-profil/} \textbar{}
+    \item \textbf{<Autre lien, ex : Portfolio / Blog> :} \url{https://votre-site.fr}
+\end{inparaitem}
+
 \end{document}
