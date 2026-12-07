@@ -3,14 +3,12 @@
   "name": "main",
   "target": "branch",
   "source_type": "Repository",
-  "source": "CSliveR/latex-curriculum-vitae-template",
+  "source": "CSliveR/french-latex-cv-template",
   "enforcement": "active",
   "conditions": {
     "ref_name": {
       "exclude": [],
-      "include": [
-        "~DEFAULT_BRANCH"
-      ]
+      "include": ["~DEFAULT_BRANCH"]
     }
   },
   "rules": [
@@ -36,10 +34,7 @@
         "require_last_push_approval": false,
         "required_review_thread_resolution": false,
         "require_extra_approval_for_unattributed_changes": true,
-        "allowed_merge_methods": [
-          "squash",
-          "rebase"
-        ]
+        "allowed_merge_methods": ["squash", "rebase"]
       }
     },
     {
