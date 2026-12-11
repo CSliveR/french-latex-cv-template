@@ -17,13 +17,13 @@ on:
   workflow_dispatch:
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
+# This workflow contains six jobs called "build", "tex-fmt", "tex-lint", "md-fmt", "md-lint" and "action-lint"
 jobs:
-  # This workflow contains a single job called "build"
+  # Inspired by https://github.com/xu-cheng/latex-action#example
   build:
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
     # Steps represent a sequence of tasks that will be executed as part of the job
-    # Inspired by https://github.com/xu-cheng/latex-action#example
     steps:
         # Clone the repository onto the runner so the workflow can access the source files
         - name: Set up GitHub repository
@@ -39,3 +39,63 @@ jobs:
           with:
             name: PDF
             path: cv.pdf
+  # Inspired by https://github.com/grayespinoza/tex-fmt-action#examples
+  tex-fmt:
+    runs-on: ubuntu-latest
+    steps:
+      # Clone the repository onto the runner so the workflow can access the source files
+      - name: Set up GitHub repository
+        uses: actions/checkout@v6
+      # Format all .tex files on the runner
+      - name: Run tex format
+        uses: grayespinoza/tex-fmt-action@v1.0.0
+  # Inspired by https://github.com/j2kun/chktex-action/tree/v2/#example
+  tex-lint:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      checks: write
+    steps:
+      # Clone the repository onto the runner so the workflow can access the source files
+      - name: Set up GitHub repository
+        uses: actions/checkout@v6
+      # Run lint on all .tex files on the runner
+      - name: Run tex lint
+        uses: j2kun/chktex-action@v2
+        with:
+          lint-all: true # Default: `false`
+  md-fmt:
+    runs-on: ubuntu-latest
+    steps:
+      # Clone the repository onto the runner so the workflow can access the source files
+      - name: Set up GitHub repository
+        uses: actions/checkout@v6
+      # Check Markdown formatting without modifying files
+      - name: Markdown format using Prettier
+        # https://docs.npmjs.com/cli/v9/commands/npx
+        # https://prettier.io/docs/cli.html
+        run: npx --yes prettier --check README.md
+  # Inspired by https://github.com/marketplace/actions/markdownlint-cli2-action#examples
+  md-lint:
+    runs-on: ubuntu-latest
+    steps:
+    # Clone the repository onto the runner so the workflow can access the source files
+    - name: Set up GitHub repository
+      uses: actions/checkout@v6
+    # Run lint on README.md file
+    - name: Run markdownlint
+      uses: DavidAnson/markdownlint-cli2-action@v25
+      with:
+        globs: "README.md"
+        separator: ","
+  # Inspired by https://github.com/raven-actions/actionlint/tree/v2.3.0/#quick-start
+  action-lint:
+    runs-on: ubuntu-latest
+    steps:
+    # Clone the repository onto the runner so the workflow can access the source files
+    - name: Set up GitHub repository
+      uses: actions/checkout@v6
+    # Lint GitHub Actions workflow files under .github/workflows
+    - name: Run actionlint
+      uses: raven-actions/actionlint@v2.3.0
