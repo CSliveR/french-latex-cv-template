@@ -1,0 +1,10 @@
+/* Prettier formats code and documentation automatically so style stays
+consistent across the repository, while falling back to .editorconfig settings
+when applicable (such as indentation and line endings)
+- https://prettier.io/docs/
+- https://prettier.io/docs/configuration#editorconfig
+- https://prettier.io/docs/options#prose-wrap
+*/
+{
+  "proseWrap": "always"
+}
