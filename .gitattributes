@@ -1,0 +1,8 @@
+# GitAttributes lets you define path-specific behaviors for Git, such as
+# normalizing line endings to LF across OSes and marking binary assets
+# https://www.w3schools.com/git/gloss_git_gitattributes.asp
+# https://git-scm.com/docs/gitattributes
+# https://git-scm.com/docs/gitattributes#_using_macro_attributes
+
+* text=auto eol=lf
+*.jpg binary

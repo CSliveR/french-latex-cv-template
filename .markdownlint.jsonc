@@ -1,0 +1,17 @@
+/* markdownlint checks Markdown files against formatting and style rules
+to keep documentation clean, readable, and consistent
+- https://github.com/DavidAnson/markdownlint
+- https://github.com/DavidAnson/markdownlint/blob/c83afe1/doc/md013.md
+- https://github.com/DavidAnson/markdownlint/blob/41bc846/.markdownlint.json
+- https://dev.to/jonasbn/use-markdownlint-for-your-documentation-5ln
+*/
+{
+  "default": true,
+  "line-length": {
+    "tables": false
+  }
+}
+/* This configuration keeps markdownlint's default rules enabled while
+disabling the `line-length` (`MD013`) rule on tables so wide table rows
+are not flagged.
+*/
