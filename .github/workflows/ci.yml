@@ -25,7 +25,7 @@ jobs:
     steps:
         # Clone the repository onto the runner so the workflow can access the source files
         - name: Set up GitHub repository
-          uses: actions/checkout@v6
+          uses: actions/checkout@v7
         # Compile cv.tex into cv.pdf using a containerized TeX Live environment
         - name: Compile LaTeX document
           uses: xu-cheng/latex-action@v4
@@ -42,7 +42,7 @@ jobs:
     steps:
       # Clone the repository onto the runner so the workflow can access the source files
       - name: Set up GitHub repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       # Format all .tex files on the runner
       # Inspired by https://github.com/grayespinoza/tex-fmt-action#examples
       - name: Run tex format
@@ -57,7 +57,7 @@ jobs:
     steps:
       # Clone the repository onto the runner so the workflow can access the source files
       - name: Set up GitHub repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       # Run lint on all .tex files on the runner
       # Inspired by https://github.com/grayespinoza/tex-fmt-action#examples
       - name: Run tex lint
