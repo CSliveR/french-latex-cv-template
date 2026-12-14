@@ -33,7 +33,7 @@ jobs:
             root_file: cv.tex
         # Save the generated PDF as a downloadable build artifact in the Actions summary
         - name: Upload PDF file
-          uses: actions/upload-artifact@v6
+          uses: actions/upload-artifact@v7
           with:
             name: PDF
             path: cv.pdf
