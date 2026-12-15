@@ -8,6 +8,9 @@ on:
   # Triggers the workflow on push or pull request events but only for the "main" branch
   push:
     branches: [ "main" ]
+    # Inspired by https://github.com/softprops/action-gh-release#-limit-releases-to-pushes-to-tags
+    tags:
+      - "v*.*.*"
   pull_request:
     branches: [ "main" ]
 
@@ -37,6 +40,22 @@ jobs:
           with:
             name: PDF
             path: cv.pdf
+  # Inspired by https://github.com/softprops/action-gh-release#%EF%B8%8F-uploading-release-assets
+  release:
+    runs-on: ubuntu-latest
+    # Inspired by https://github.com/softprops/action-gh-release#permissions
+    permissions:
+      contents: write
+    steps:
+      # Clone the repository onto the runner so the workflow can access the source files
+      - name: Set up GitHub repository
+        uses: actions/checkout@v7
+      # Publish cv.pdf to GitHub Releases when a version tag is pushed
+      - name: Release PDF file on github release section
+        uses: softprops/action-gh-release@v3
+        if: github.ref_type == 'tag'
+        with:
+          files: cv.pdf
   format:
     runs-on: ubuntu-latest
     steps:
