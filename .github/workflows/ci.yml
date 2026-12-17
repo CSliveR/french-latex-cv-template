@@ -40,16 +40,22 @@ jobs:
           with:
             name: PDF
             path: cv.pdf
-  # Inspired by https://github.com/softprops/action-gh-release#%EF%B8%8F-uploading-release-assets
+# Inspired by https://github.com/softprops/action-gh-release#%EF%B8%8F-uploading-release-assets
   release:
+    # Wait for the build job to succeed before starting this job (runs on a fresh runner)
+    # https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds
+    needs: build
     runs-on: ubuntu-latest
     # Inspired by https://github.com/softprops/action-gh-release#permissions
     permissions:
       contents: write
     steps:
-      # Clone the repository onto the runner so the workflow can access the source files
-      - name: Set up GitHub repository
-        uses: actions/checkout@v7
+      # Retrieve the PDF artifact uploaded by the build job onto this runner's disk
+      - name: Download PDF artifact
+        if: github.ref_type == 'tag'
+        uses: actions/download-artifact@v5
+        with:
+          name: PDF
       # Publish cv.pdf to GitHub Releases when a version tag is pushed
       - name: Release PDF file on github release section
         uses: softprops/action-gh-release@v3
