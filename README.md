@@ -1,5 +1,9 @@
 # Modèle de CV français en LaTeX
 
+[![CI](https://github.com/CSliveR/french-latex-cv-template/actions/workflows/ci.yml/badge.svg)](https://github.com/CSliveR/french-latex-cv-template/actions/workflows/ci.yml)
+![GitHub Release](https://img.shields.io/github/v/release/CSliveR/french-latex-cv-template)
+![GitHub License](https://img.shields.io/github/license/CSliveR/french-latex-cv-template)
+
 ## Description
 
 Ce dépôt fournit un modèle de CV écrit en
@@ -118,9 +122,12 @@ simple (sans rien installer) à la plus complète (en local).
 1. Cliquez sur **`Fork`** en haut à droite de ce dépôt pour créer votre propre
    copie.
 2. Modifiez le fichier `cv.tex` et remplacez `assets/photo.jpg`.
-3. Allez dans l'onglet **`Actions`** de votre dépôt GitHub, ouvrez la dernière
-   exécution du workflow **CI**, et téléchargez l'artefact **`PDF`** contenant
-   votre fichier `cv.pdf` compilé.
+3. Récupérez votre fichier `cv.pdf` compilé :
+   - **Via l'onglet `Actions` :** ouvrez la dernière exécution du workflow
+     **CI**, puis téléchargez l'artefact **`PDF`**.
+   - **Via l'onglet `Releases` (recommandé pour versionner votre CV) :** créez
+     et poussez un tag de version (`v*.*.*`, par exemple `v1.0.0`). Le workflow
+     publiera automatiquement `cv.pdf` dans une nouvelle release.
 
 ---
 
@@ -167,3 +174,7 @@ Ouvrez `cv.tex` et adaptez les éléments suivants :
 ## Pour aller plus loin
 
 **[Une ressource qui me semble très complète pour connaitre LaTeX](https://www.cpt.univ-mrs.fr/~masson/latex/)**
+
+## Licence
+
+Ce projet est publié sous la [**licence Creative Commons Zero v1.0 Universal**](LICENSE).
