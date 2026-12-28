@@ -59,7 +59,7 @@ jobs:
       # Format all .tex files on the runner
       # Inspired by https://github.com/grayespinoza/tex-fmt-action#examples
       - name: Run tex format
-        uses: grayespinoza/tex-fmt-action@v1.0.0
+        uses: grayespinoza/tex-fmt-action@v1.0.1
       # Check Markdown formatting without modifying files
       - name: Markdown format using Prettier
         # https://docs.npmjs.com/cli/v9/commands/npx
